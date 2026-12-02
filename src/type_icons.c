@@ -6,7 +6,9 @@
 #include "battle_interface.h"
 #include "decompress.h"
 #include "graphics.h"
+#include "palette.h"
 #include "pokedex.h"
+#include "pokemon_summary_screen.h"
 #include "sprite.h"
 #include "type_icons.h"
 
@@ -37,6 +39,54 @@ static s32 GetTypeIconSlideMovement(bool32, u32, s32);
 static s32 GetTypeIconBounceMovement(s32, u32);
 
 static bool32 sTypeIconsActive;
+EWRAM_DATA static u8 sMoveCategoryIconSpriteId;
+EWRAM_DATA static u8 sMoveTypeIconSpriteId;
+
+void DisplayMoveSelectionIcons(enum Type type, enum DamageCategory category)
+{
+    if (sMoveCategoryIconSpriteId == 0)
+    {
+        u8 spriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 176, 144, 1);
+        if (spriteId != MAX_SPRITES)
+            sMoveCategoryIconSpriteId = spriteId + 1;
+    }
+
+    if (sMoveCategoryIconSpriteId != 0)
+        StartSpriteAnim(&gSprites[sMoveCategoryIconSpriteId - 1], category);
+
+    if (GetSpriteTileStartByTag(gSpriteSheet_MoveTypes.tag) == TAG_NONE)
+        LoadCompressedSpriteSheet(&gSpriteSheet_MoveTypes);
+    LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(13), 3 * PLTT_SIZE_4BPP);
+
+    if (sMoveTypeIconSpriteId == 0)
+    {
+        u8 spriteId = CreateSprite(&gSpriteTemplate_MoveTypes, 212, 144, 2);
+        if (spriteId != MAX_SPRITES)
+            sMoveTypeIconSpriteId = spriteId + 1;
+    }
+
+    if (sMoveTypeIconSpriteId != 0)
+    {
+        StartSpriteAnim(&gSprites[sMoveTypeIconSpriteId - 1], type);
+        gSprites[sMoveTypeIconSpriteId - 1].oam.priority = 0;
+        gSprites[sMoveTypeIconSpriteId - 1].oam.paletteNum = gTypesInfo[type].palette;
+    }
+}
+
+void HideMoveSelectionIcons(void)
+{
+    if (sMoveCategoryIconSpriteId != 0)
+    {
+        DestroySprite(&gSprites[sMoveCategoryIconSpriteId - 1]);
+        sMoveCategoryIconSpriteId = 0;
+    }
+
+    if (sMoveTypeIconSpriteId != 0)
+    {
+        DestroySpriteAndFreeResources(&gSprites[sMoveTypeIconSpriteId - 1]);
+        sMoveTypeIconSpriteId = 0;
+    }
+}
 
 const struct Coords16 sTypeIconPositions[][2] =
 {

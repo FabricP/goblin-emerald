@@ -4,6 +4,8 @@
 void LoadTypeIcons(u32 battler);
 void HideTypeIcons(void);
 void GetBattlerTypeIconTypes(u32 battler, enum Type types[static 2]);
+void DisplayMoveSelectionIcons(enum Type type, enum DamageCategory category);
+void HideMoveSelectionIcons(void);
 
 #define TYPE_ICON_TAG 0x2720
 #define TYPE_ICON_TAG_2 0x2721

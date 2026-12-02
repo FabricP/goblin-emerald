@@ -33,6 +33,7 @@
 #include "battle_debug.h"
 #include "data.h"
 #include "pokemon_summary_screen.h"
+#include "type_icons.h"
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "constants/species.h"
@@ -417,17 +418,11 @@ static void ZMoveSelectionDisplayPpNumber(u32 battler)
 
 static void ZMoveSelectionDisplayMoveType(u16 zMove, u32 battler)
 {
-    u8 *txtPtr, *end;
     enum Type zMoveType = GetBattleMoveType(zMove);
 
-    txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
-    *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;
-    *(txtPtr)++ = EXT_CTRL_CODE_FONT;
-    *(txtPtr)++ = FONT_NORMAL;
-
-    end = StringCopy(txtPtr, gTypesInfo[zMoveType].name);
-    PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
-    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
+    FillWindowPixelBuffer(B_WIN_MOVE_TYPE, PIXEL_FILL(0));
+    CopyWindowToVram(B_WIN_MOVE_TYPE, COPYWIN_GFX);
+    DisplayMoveSelectionIcons(zMoveType, GetBattleMoveCategory(zMove));
 }
 
 #define Z_EFFECT_BS_LENGTH  5
