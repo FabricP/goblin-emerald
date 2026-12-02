@@ -180,6 +180,8 @@ void SetControllerToPlayer(u32 battler)
 void PlayerBufferExecCompleted(u32 battler)
 {
     gBattlerControllerFuncs[battler] = PlayerBufferRunCommand;
+    if (gBattleResources->bufferA[battler][0] == CONTROLLER_CHOOSEMOVE)
+        HideTypeIcons();
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
         u8 playerId = GetMultiplayerId();
@@ -616,45 +618,13 @@ static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 rightX, u8 row, co
     FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
 }
 
-static const struct FieldGuideBattleState *FieldGuideGetSyncedState(void)
-{
-    if ((gBattleTypeFlags & BATTLE_TYPE_LINK)
-     && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
-     && gFieldGuideBattleState.isValid)
-        return &gFieldGuideBattleState;
-    return NULL;
-}
-
-static bool8 FieldGuideShouldSwapStateSides(const struct FieldGuideBattleState *state)
-{
-    if (state == NULL || (gBattleTypeFlags & BATTLE_TYPE_TOWER_LINK_MULTI))
-        return FALSE;
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
-        return (gLinkPlayers[GetMultiplayerId()].id & 1) != state->masterTeamIdParity;
-    return TRUE;
-}
-
-static u8 FieldGuideGetStatePosition(u8 position, const struct FieldGuideBattleState *state)
-{
-    if (FieldGuideShouldSwapStateSides(state))
-        return position ^ BIT_SIDE;
-    return position;
-}
-
-static u8 FieldGuideGetStateSide(u8 side, const struct FieldGuideBattleState *state)
-{
-    if (FieldGuideShouldSwapStateSides(state))
-        return side ^ BIT_SIDE;
-    return side;
-}
-
 static u8 FieldGuideGetPartyMonState(u8 side, u8 partyIndex, const struct FieldGuideBattleState *state)
 {
     struct Pokemon *party;
     u32 species;
 
     if (state != NULL)
-        return state->partyMonStates[FieldGuideGetStateSide(side, state)][partyIndex];
+        return state->partyMonStates[GetFieldGuideStateSide(side, state)][partyIndex];
 
     party = GetSideParty(side);
     species = GetMonData(&party[partyIndex], MON_DATA_SPECIES_OR_EGG);
@@ -667,7 +637,7 @@ static u8 FieldGuideGetPartyMonState(u8 side, u8 partyIndex, const struct FieldG
 
 static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, u8 rightX, const struct FieldGuideBattleState *state)
 {
-    u8 stateSide = FieldGuideGetStateSide(side, state);
+    u8 stateSide = GetFieldGuideStateSide(side, state);
     u32 sideStatus = state != NULL ? state->sideStatuses[stateSide] : gSideStatuses[side];
     const struct SideTimer *sideTimer = state != NULL ? &state->sideTimers[stateSide] : &gSideTimers[side];
     bool8 stealthRock = state != NULL ? state->stealthRock[stateSide] : IsHazardOnSide(side, HAZARDS_STEALTH_ROCK);
@@ -767,7 +737,7 @@ static void FieldGuideDrawContents(u8 windowId)
     u8 weatherTextColor = FIELD_GUIDE_TEXT_COLOR_DEFAULT;
     u8 terrainTextColor = FIELD_GUIDE_TEXT_COLOR_DEFAULT;
     u8 fieldEffectTextColors[4];
-    const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
+    const struct FieldGuideBattleState *state = GetSyncedFieldGuideBattleState();
     u32 fieldStatuses = state != NULL ? state->fieldStatuses : gFieldStatuses;
     u16 battleWeather = state != NULL ? state->battleWeather : gBattleWeather;
     u8 weatherDuration = state != NULL ? state->weatherDuration : gWishFutureKnock.weatherDuration;
@@ -892,7 +862,7 @@ static void FieldGuideDrawContents(u8 windowId)
                 continue;
             if (state != NULL)
             {
-                u8 statePosition = FieldGuideGetStatePosition(positions[i], state);
+                u8 statePosition = GetFieldGuideStatePosition(positions[i], state);
                 FieldGuidePrintStat(windowId, sFieldGuideIconX[i], FIELD_GUIDE_STAT_START_Y + row * 8, state->statStages[statePosition][statIds[row]]);
             }
             else
@@ -951,7 +921,7 @@ static void Task_FieldGuideFadeOut(u8 taskId)
 static void CB2_FieldGuide(void)
 {
     u8 i;
-    const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
+    const struct FieldGuideBattleState *state = GetSyncedFieldGuideBattleState();
 
     switch (gMain.state)
     {
@@ -1047,7 +1017,7 @@ static void CB2_FieldGuide(void)
                     u16 species = gBattleMons[battler].species;
 
                     if (state != NULL)
-                        species = state->species[FieldGuideGetStatePosition(positions[i], state)];
+                        species = state->species[GetFieldGuideStatePosition(positions[i], state)];
                     sFieldGuideIconIds[i] = CreateMonIcon(
                         species,
                         SpriteCallbackDummy,

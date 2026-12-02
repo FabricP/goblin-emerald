@@ -1,6 +1,8 @@
 #ifndef GUARD_BATTLE_CONTROLLERS_H
 #define GUARD_BATTLE_CONTROLLERS_H
 
+struct FieldGuideBattleState;
+
 typedef void (*BattleControllerFunc)(u32 battler);
 
 enum {
@@ -133,7 +135,6 @@ static inline bool32 IsBattleControllerActiveOrPendingSyncAnywhere(u32 battler)
 }
 
 // Special arguments for Battle Controller functions.
-
 enum {
    // For commands sent from the core battle engine to a controller.
    B_COMM_TO_CONTROLLER, // gBattleBufferA
@@ -148,9 +149,20 @@ enum {
    // multiplayer ID as data.
    B_COMM_CONTROLLER_IS_DONE,
 
-   // Master-to-client Field Guide state snapshot.
+   // Master-to-client battle UI state snapshot.
    B_COMM_FIELD_GUIDE_STATE
 };
+
+// Reserved animation-command IDs; these are not battle animation table entries.
+enum {
+    B_ANIM_LINK_ABILITY_POPUP_SHOW = 0xFD,
+    B_ANIM_LINK_ABILITY_POPUP_UPDATE,
+    B_ANIM_LINK_ABILITY_POPUP_DESTROY,
+};
+
+const struct FieldGuideBattleState *GetSyncedFieldGuideBattleState(void);
+u8 GetFieldGuideStatePosition(u8 position, const struct FieldGuideBattleState *state);
+u8 GetFieldGuideStateSide(u8 side, const struct FieldGuideBattleState *state);
 
 enum {
     RESET_ACTION_MOVE_SELECTION,
@@ -207,6 +219,7 @@ struct ChooseMoveStruct
     u8 maxPp[MAX_MON_MOVES];
     u16 species;
     enum Type monTypes[3];
+    enum Type typeIcons[2];
     struct ZMoveData zmove;
 };
 

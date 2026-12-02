@@ -2,6 +2,8 @@
 #define GUARD_TYPE_ICONS_H
 
 void LoadTypeIcons(u32 battler);
+void HideTypeIcons(void);
+void GetBattlerTypeIconTypes(u32 battler, enum Type types[static 2]);
 
 #define TYPE_ICON_TAG 0x2720
 #define TYPE_ICON_TAG_2 0x2721

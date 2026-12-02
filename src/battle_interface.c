@@ -2674,9 +2674,6 @@ void CreateAbilityPopUp(u8 battler, enum Ability ability, bool32 isDoubleBattle)
     struct SpriteTemplate template;
     const s16 (*coords)[2];
 
-    if (gBattleScripting.abilityPopupOverwrite)
-        ability = gBattleScripting.abilityPopupOverwrite;
-
     if (gTestRunnerEnabled)
     {
         TestRunner_Battle_RecordAbilityPopUp(battler, ability);
@@ -2729,11 +2726,9 @@ void CreateAbilityPopUp(u8 battler, enum Ability ability, bool32 isDoubleBattle)
     PrintAbilityOnAbilityPopUp(ability, spriteIds[0], spriteIds[1]);
 }
 
-void UpdateAbilityPopup(u8 battler)
+void UpdateAbilityPopup(u8 battler, enum Ability ability)
 {
     u8 *spriteIds = gBattleStruct->abilityPopUpSpriteIds[battler];
-    enum Ability ability = (gBattleScripting.abilityPopupOverwrite) ? gBattleScripting.abilityPopupOverwrite
-                                                           : gBattleMons[battler].ability;
     PrintAbilityOnAbilityPopUp(ability, spriteIds[0], spriteIds[1]);
 }
 

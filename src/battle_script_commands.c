@@ -5547,12 +5547,17 @@ static void Cmd_endselectionscript(void)
 
 static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *nextInstr)
 {
+    u16 argument = *argPtr;
+
     if (B_TERRAIN_BG_CHANGE == FALSE && animId == B_ANIM_RESTORE_BG)
     {
         // workaround for .if not working
         gBattlescriptCurrInstr = nextInstr;
         return;
     }
+
+    if ((gBattleTypeFlags & BATTLE_TYPE_LINK) && animId == B_ANIM_RESTORE_BG)
+        argument = gFieldStatuses;
 
     if (animId == B_ANIM_STATS_CHANGE
      || animId == B_ANIM_SNATCH_MOVE
@@ -5565,7 +5570,7 @@ static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *n
      || animId == B_ANIM_TERA_CHARGE
      || animId == B_ANIM_TERA_ACTIVATE)
     {
-        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, &gDisableStructs[battler], *argPtr);
+        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, &gDisableStructs[battler], argument);
         MarkBattlerForControllerExec(battler);
         gBattlescriptCurrInstr = nextInstr;
     }
@@ -5581,7 +5586,7 @@ static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *n
           || animId == B_ANIM_SNOW_CONTINUES
           || animId == B_ANIM_FOG_CONTINUES)
     {
-        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, &gDisableStructs[battler], *argPtr);
+        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, &gDisableStructs[battler], argument);
         MarkBattlerForControllerExec(battler);
         gBattlescriptCurrInstr = nextInstr;
     }
@@ -5591,7 +5596,7 @@ static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *n
     }
     else
     {
-        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, &gDisableStructs[battler], *argPtr);
+        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER, animId, &gDisableStructs[battler], argument);
         MarkBattlerForControllerExec(battler);
         gBattlescriptCurrInstr = nextInstr;
     }
@@ -17446,14 +17451,24 @@ void BS_TryInstruct(void)
 void BS_ShowAbilityPopup(void)
 {
     NATIVE_ARGS();
-    CreateAbilityPopUp(gBattlerAbility, gBattleMons[gBattlerAbility].ability, (IsDoubleBattle()) != 0);
+    enum Ability ability = gBattleScripting.abilityPopupOverwrite
+                         ? gBattleScripting.abilityPopupOverwrite
+                         : gBattleMons[gBattlerAbility].ability;
+    BtlController_EmitBattleAnimation(gBattlerAbility, B_COMM_TO_CONTROLLER,
+                                      B_ANIM_LINK_ABILITY_POPUP_SHOW, &gDisableStructs[gBattlerAbility], ability);
+    MarkBattlerForControllerExec(gBattlerAbility);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_UpdateAbilityPopup(void)
 {
     NATIVE_ARGS();
-    UpdateAbilityPopup(gBattlerAbility);
+    enum Ability ability = gBattleScripting.abilityPopupOverwrite
+                         ? gBattleScripting.abilityPopupOverwrite
+                         : gBattleMons[gBattlerAbility].ability;
+    BtlController_EmitBattleAnimation(gBattlerAbility, B_COMM_TO_CONTROLLER,
+                                      B_ANIM_LINK_ABILITY_POPUP_UPDATE, &gDisableStructs[gBattlerAbility], ability);
+    MarkBattlerForControllerExec(gBattlerAbility);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -17685,7 +17700,11 @@ void BS_DestroyAbilityPopup(void)
 {
     NATIVE_ARGS();
     for (u32 battler = 0; battler < gBattlersCount; battler++)
-        DestroyAbilityPopUp(battler);
+    {
+        BtlController_EmitBattleAnimation(battler, B_COMM_TO_CONTROLLER,
+                                          B_ANIM_LINK_ABILITY_POPUP_DESTROY, &gDisableStructs[battler], 0);
+        MarkBattlerForControllerExec(battler);
+    }
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
