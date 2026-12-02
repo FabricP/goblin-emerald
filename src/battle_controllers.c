@@ -7,6 +7,7 @@
 #include "battle_controllers.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
+#include "type_icons.h"
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
@@ -94,6 +95,38 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
         i = 0;
         SetMonData(&gEnemyParty[0], MON_DATA_HELD_ITEM, &i);
     }
+}
+
+static bool32 ShouldSwapFieldGuideStateSides(const struct FieldGuideBattleState *state)
+{
+    if (state == NULL || (gBattleTypeFlags & BATTLE_TYPE_TOWER_LINK_MULTI))
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        return (gLinkPlayers[GetMultiplayerId()].id & 1) != state->masterTeamIdParity;
+    return TRUE;
+}
+
+const struct FieldGuideBattleState *GetSyncedFieldGuideBattleState(void)
+{
+    if ((gBattleTypeFlags & BATTLE_TYPE_LINK)
+     && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
+     && gFieldGuideBattleState.isValid)
+        return &gFieldGuideBattleState;
+    return NULL;
+}
+
+u8 GetFieldGuideStatePosition(u8 position, const struct FieldGuideBattleState *state)
+{
+    if (ShouldSwapFieldGuideStateSides(state))
+        return position ^ BIT_SIDE;
+    return position;
+}
+
+u8 GetFieldGuideStateSide(u8 side, const struct FieldGuideBattleState *state)
+{
+    if (ShouldSwapFieldGuideStateSides(state))
+        return side ^ BIT_SIDE;
+    return side;
 }
 
 void InitBattleControllers(void)
@@ -1047,6 +1080,9 @@ void BtlController_EmitChooseAction(u32 battler, u32 bufferId, u8 action, u16 it
             if (position < MAX_BATTLERS_COUNT)
             {
                 state.species[position] = gBattleMons[i].species;
+                state.isAlive[position] = IsBattlerAlive(i);
+                if (state.isAlive[position])
+                    GetBattlerTypeIconTypes(i, state.types[position]);
                 memcpy(state.statStages[position], gBattleMons[i].statStages, sizeof(state.statStages[position]));
             }
         }
@@ -1093,6 +1129,7 @@ void BtlController_EmitChooseMove(u32 battler, u32 bufferId, bool8 isDoubleBattl
 {
     s32 i;
 
+    GetBattlerTypeIconTypes(battler, movePpData->typeIcons);
     gBattleResources->transferBuffer[0] = CONTROLLER_CHOOSEMOVE;
     gBattleResources->transferBuffer[1] = isDoubleBattle;
     gBattleResources->transferBuffer[2] = NoPpNumber;
@@ -2975,6 +3012,25 @@ void BtlController_HandleBattleAnimation(u32 battler)
     {
         u8 animationId = gBattleResources->bufferA[battler][1];
         u16 argument = gBattleResources->bufferA[battler][2] | (gBattleResources->bufferA[battler][3] << 8);
+
+        if (gBattleTypeFlags & BATTLE_TYPE_LINK && animationId == B_ANIM_RESTORE_BG)
+            gFieldStatuses = argument;
+
+        switch (animationId)
+        {
+        case B_ANIM_LINK_ABILITY_POPUP_SHOW:
+            CreateAbilityPopUp(battler, argument, IsDoubleBattle());
+            BtlController_Complete(battler);
+            return;
+        case B_ANIM_LINK_ABILITY_POPUP_UPDATE:
+            UpdateAbilityPopup(battler, argument);
+            BtlController_Complete(battler);
+            return;
+        case B_ANIM_LINK_ABILITY_POPUP_DESTROY:
+            DestroyAbilityPopUp(battler);
+            BtlController_Complete(battler);
+            return;
+        }
 
         gAnimDisableStructPtr = (struct DisableStruct *)&gBattleResources->bufferA[battler][4];
 

@@ -270,6 +270,8 @@ struct FieldGuideBattleState
     bool8 stealthRock[NUM_BATTLE_SIDES];
     bool8 stickyWeb[NUM_BATTLE_SIDES];
     u16 species[MAX_BATTLERS_COUNT];
+    bool8 isAlive[MAX_BATTLERS_COUNT];
+    enum Type types[MAX_BATTLERS_COUNT][2];
     s8 statStages[MAX_BATTLERS_COUNT][NUM_BATTLE_STATS];
     u8 partyMonStates[NUM_BATTLE_SIDES][PARTY_SIZE];
     u8 masterTeamIdParity;
