@@ -1,18 +1,5 @@
 FabasForest_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, FabasForest_OnTransition
 	.byte 0
-
-@ ---------- MAPA LOAD ----------
-
-FabasForest_OnTransition:
-    setflag FLAG_HIDE_SC_SCLAIR
-    checkflag FLAG_FBHOUSE_TALKED
-    goto_if FALSE, FabasForest_OnTransition_End
-    clearflag FLAG_HIDE_SC_SCLAIR
-
-FabasForest_OnTransition_End:
-    end
-
 
 @ ---------- OUTROS EVENTOS ----------
 

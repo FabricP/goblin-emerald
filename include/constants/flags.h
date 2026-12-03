@@ -44,7 +44,7 @@
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 #define FLAG_HIDE_SC_SCLAIR  0x20 // Hide Scyther on Scyther' Lair
-#define FLAG_FBHOUSE_TALKED  0x21 // Mark if Fabas talked
+#define FLAG_UNUSED_0x21     0x21 // Unused Flag
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_HIDE_FB_HOUSE   0x23 // Hide Fabas on Bug Cathcher's Retreat
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag

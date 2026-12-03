@@ -10,7 +10,7 @@ FabasForest_House_EventScript_FabasPreScyther::
 	closemessage
 	applymovement LOCALID_FABASHOUSE_FABAS, Common_Movement_FaceOriginalDirection
 	waitmovement 0
-	setflag FLAG_FBHOUSE_TALKED
+	clearflag FLAG_HIDE_SC_SCLAIR
 	release
 	end
 
