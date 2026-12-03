@@ -48,7 +48,7 @@ static u32 LoadMoveTypePalette(enum Type type)
 {
     struct SpritePalette palette =
     {
-        .data = &gMoveTypes_Pal[(gTypesInfo[type].palette - 13) * PLTT_SIZE_4BPP],
+        .data = &gMoveTypes_Pal[(gTypesInfo[type].palette - 13) * (PLTT_SIZE_4BPP / sizeof(u16))],
         .tag = MOVE_TYPE_PALETTE_TAG,
     };
     u32 paletteNum = IndexOfSpritePaletteTag(palette.tag);
