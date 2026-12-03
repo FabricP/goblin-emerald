@@ -1069,8 +1069,10 @@ void AnimTask_SetAttackerInvisibleWaitForSignal(u8 taskId)
     }
     else
     {
-        gTasks[taskId].data[0] = gBattleSpritesDataPtr->battlerData[gBattleAnimAttacker].invisible;
-        gBattleSpritesDataPtr->battlerData[gBattleAnimAttacker].invisible = TRUE;
+        u8 battlerId = gBattleAnimAttacker;
+        gTasks[taskId].data[0] = battlerId;
+        gTasks[taskId].data[1] = gBattleSpritesDataPtr->battlerData[battlerId].invisible;
+        gBattleSpritesDataPtr->battlerData[battlerId].invisible = TRUE;
         gTasks[taskId].func = AnimTask_WaitAndRestoreVisibility;
         gAnimVisualTaskCount--;
     }
@@ -1080,7 +1082,8 @@ static void AnimTask_WaitAndRestoreVisibility(u8 taskId)
 {
     if (gBattleAnimArgs[7] == 0x1000)
     {
-        gBattleSpritesDataPtr->battlerData[gBattleAnimAttacker].invisible = (u8)gTasks[taskId].data[0] & 1;
+        u8 battlerId = gTasks[taskId].data[0];
+        gBattleSpritesDataPtr->battlerData[battlerId].invisible = (u8)gTasks[taskId].data[1] & 1;
         DestroyTask(taskId);
     }
 }
