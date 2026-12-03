@@ -44,9 +44,9 @@
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 // Goblin Emerald Event Flags
-#define FLAG_HIDE_BUG_FBFRST 0x20 // Hide Bug Rock on Fabas Forest
-#define FLAG_HIDE_SC_SCLAIR  0x21 // Hide Scyther on Scyther' Lair
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_FB_QUEST_START  0x20 // Start of Fabas Quest
+#define FLAG_HIDE_BUG_FBFRST 0x21 // Hide Bug Rock on Fabas Forest
+#define FLAG_HIDE_SC_SCLAIR  0x22 // Hide Scyther on Scyther' Lair
 #define FLAG_HIDE_FB_HOUSE   0x23 // Hide Fabas on Bug Cathcher's Retreat
 #define FLAG_RCVD_ITEM_FB    0x24 // Item recived from Fabas
 #define FLAG_UNUSED_0x25     0x25 // Unused Flag
