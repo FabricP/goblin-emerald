@@ -12,7 +12,7 @@
 #include "sprite.h"
 #include "type_icons.h"
 
-static void LoadTypeSpritesAndPalettes(void);
+static bool32 LoadTypeSpritesAndPalettes(void);
 static void LoadTypeIconsPerBattler(u32, u32, const struct ChooseMoveStruct *);
 
 static bool32 UseDoubleBattleCoords(u32);
@@ -42,8 +42,28 @@ static bool32 sTypeIconsActive;
 EWRAM_DATA static u8 sMoveCategoryIconSpriteId;
 EWRAM_DATA static u8 sMoveTypeIconSpriteId;
 
+#define MOVE_TYPE_PALETTE_TAG 0xE723
+
+static u32 LoadMoveTypePalette(enum Type type)
+{
+    struct SpritePalette palette =
+    {
+        .data = &gMoveTypes_Pal[(gTypesInfo[type].palette - 13) * PLTT_SIZE_4BPP],
+        .tag = MOVE_TYPE_PALETTE_TAG,
+    };
+    u32 paletteNum = IndexOfSpritePaletteTag(palette.tag);
+
+    if (paletteNum == UCHAR_MAX)
+        return LoadSpritePalette(&palette);
+
+    LoadSpritePaletteInSlot(&palette, paletteNum);
+    return paletteNum;
+}
+
 void DisplayMoveSelectionIcons(enum Type type, enum DamageCategory category)
 {
+    u32 paletteNum;
+
     if (sMoveCategoryIconSpriteId == 0)
     {
         u8 spriteId = CreateSprite(&gSpriteTemplate_CategoryIcons, 176, 144, 1);
@@ -56,7 +76,9 @@ void DisplayMoveSelectionIcons(enum Type type, enum DamageCategory category)
 
     if (GetSpriteTileStartByTag(gSpriteSheet_MoveTypes.tag) == TAG_NONE)
         LoadCompressedSpriteSheet(&gSpriteSheet_MoveTypes);
-    LoadPalette(gMoveTypes_Pal, OBJ_PLTT_ID(13), 3 * PLTT_SIZE_4BPP);
+    paletteNum = LoadMoveTypePalette(type);
+    if (paletteNum == UCHAR_MAX)
+        return;
 
     if (sMoveTypeIconSpriteId == 0)
     {
@@ -69,7 +91,7 @@ void DisplayMoveSelectionIcons(enum Type type, enum DamageCategory category)
     {
         StartSpriteAnim(&gSprites[sMoveTypeIconSpriteId - 1], type);
         gSprites[sMoveTypeIconSpriteId - 1].oam.priority = 0;
-        gSprites[sMoveTypeIconSpriteId - 1].oam.paletteNum = gTypesInfo[type].palette;
+        gSprites[sMoveTypeIconSpriteId - 1].oam.paletteNum = paletteNum;
     }
 }
 
@@ -86,6 +108,8 @@ void HideMoveSelectionIcons(void)
         DestroySpriteAndFreeResources(&gSprites[sMoveTypeIconSpriteId - 1]);
         sMoveTypeIconSpriteId = 0;
     }
+
+    FreeSpritePaletteByTag(MOVE_TYPE_PALETTE_TAG);
 }
 
 const struct Coords16 sTypeIconPositions[][2] =
@@ -250,7 +274,7 @@ const struct OamData sOamData_TypeIcons =
     .objMode = ST_OAM_OBJ_NORMAL,
     .shape = SPRITE_SHAPE(8x16),
     .size = SPRITE_SIZE(8x16),
-    .priority = 0,
+    .priority = 2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
@@ -307,7 +331,8 @@ void LoadTypeIcons(u32 battler)
         || (B_SHOW_TYPES == SHOW_TYPES_SEEN && !GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN)))
         return;
 
-    LoadTypeSpritesAndPalettes();
+    if (!LoadTypeSpritesAndPalettes())
+        return;
     sTypeIconsActive = TRUE;
 
     for (position = 0; position < gBattlersCount; ++position)
@@ -319,15 +344,22 @@ void HideTypeIcons(void)
     sTypeIconsActive = FALSE;
 }
 
-static void LoadTypeSpritesAndPalettes(void)
+static bool32 LoadTypeSpritesAndPalettes(void)
 {
-    if (IndexOfSpritePaletteTag(TYPE_ICON_TAG) != UCHAR_MAX)
-        return;
+    if (GetSpriteTileStartByTag(sSpriteSheet_TypeIcons1.tag) == TAG_NONE)
+        LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons1);
+    if (GetSpriteTileStartByTag(sSpriteSheet_TypeIcons2.tag) == TAG_NONE)
+        LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons2);
 
-    LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons1);
-    LoadCompressedSpriteSheet(&sSpriteSheet_TypeIcons2);
-    LoadSpritePalette(&sTypeIconPal1);
-    LoadSpritePalette(&sTypeIconPal2);
+    if (IndexOfSpritePaletteTag(sTypeIconPal1.tag) == UCHAR_MAX)
+        LoadSpritePalette(&sTypeIconPal1);
+    if (IndexOfSpritePaletteTag(sTypeIconPal2.tag) == UCHAR_MAX)
+        LoadSpritePalette(&sTypeIconPal2);
+
+    return GetSpriteTileStartByTag(sSpriteSheet_TypeIcons1.tag) != TAG_NONE
+        && GetSpriteTileStartByTag(sSpriteSheet_TypeIcons2.tag) != TAG_NONE
+        && IndexOfSpritePaletteTag(sTypeIconPal1.tag) != UCHAR_MAX
+        && IndexOfSpritePaletteTag(sTypeIconPal2.tag) != UCHAR_MAX;
 }
 
 static void LoadTypeIconsPerBattler(u32 battler, u32 position, const struct ChooseMoveStruct *moveInfo)
