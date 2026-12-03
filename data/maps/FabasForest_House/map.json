@@ -17,7 +17,7 @@
     {
       "local_id": "LOCALID_FABASHOUSE_FABAS",
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
-      "x": 13,
+      "x": 14,
       "y": 2,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -25,7 +25,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FabasForest_House_EventScript_FabasPreScyther",
+      "script": "FabasForest_House_EventScript_FabasPreBugRock",
       "flag": "FLAG_HIDE_FB_HOUSE"
     }
   ],
@@ -46,5 +46,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 12,
+      "y": 1,
+      "elevation": 0,
+      "item": "ITEM_BERRY_JUICE",
+      "flag": "FLAG_HIDDEN_ITEM_FABAS_HOUSE_BERRY_JUICE"
+    }
+  ]
 }

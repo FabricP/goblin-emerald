@@ -273,6 +273,7 @@ EventScript_ResetAllMapFlags::
 	setflag FLAG_HIDE_SKY_PILLAR_WALLACE
 	setflag FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL
 	setflag FLAG_SHOW_MR_SM
+	setflag FLAG_HIDE_BUG_FBFRST
 	setflag FLAG_HIDE_SC_SCLAIR
 	call EventScript_ResetAllBerries
 	end

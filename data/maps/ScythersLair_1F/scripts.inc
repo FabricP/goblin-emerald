@@ -18,7 +18,7 @@ ScythersLair_1F_Text_Debug:
 
 ScythersLair_1F_EventScript_Fabas::
 	trainerbattle_single TRAINER_GOBLIN_STORE_FABAS, ScythersLair_1F_Text_FabasIntro, ScythersLair_1F_Text_FabasDefeat, ScythersLair_1F_EventScript_FabasPostBattle
-	goto_if_set FLAG_RECEIVED_ITEM_FROM_FABAS, ScythersLair_1F_EventScript_FabasAlreadyRewarded
+	goto_if_set FLAG_RCVD_ITEM_FB, ScythersLair_1F_EventScript_FabasAlreadyRewarded
 	end
 
 ScythersLair_1F_Text_FabasIntro:
@@ -34,7 +34,7 @@ ScythersLair_1F_EventScript_FabasPostBattle::
 	msgbox ScythersLair_1F_Text_FabasDefeated, MSGBOX_DEFAULT
 	giveitem ITEM_HEART_SCALE, 12
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_ITEM_FROM_FABAS
+	setflag FLAG_RCVD_ITEM_FB
 	release
 	end
 

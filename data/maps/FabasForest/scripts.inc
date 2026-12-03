@@ -1,6 +1,19 @@
 FabasForest_MapScripts::
 	.byte 0
 
+@ ---------- FABAS QUEST ----------
+
+FabasForest_EventScript_BugRock::
+	msgbox FabasForest_Text_BugRock, MSGBOX_SIGN
+	clearflag FLAG_HIDE_SC_SCLAIR
+	removeobject LOCALID_FABASFOREST_BUGROCK
+	setflag FLAG_HIDE_BUG_FBFRST
+	end
+
+FabasForest_Text_BugRock:
+	.string "You found a rock full of small bugs!$"
+
+
 @ ---------- OUTROS EVENTOS ----------
 
 FabasForest_EventScript_RiverSign::

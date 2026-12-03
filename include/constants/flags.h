@@ -43,18 +43,19 @@
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
-#define FLAG_HIDE_SC_SCLAIR  0x20 // Hide Scyther on Scyther' Lair
-#define FLAG_UNUSED_0x21     0x21 // Unused Flag
+// Goblin Emerald Event Flags
+#define FLAG_HIDE_BUG_FBFRST 0x20 // Hide Bug Rock on Fabas Forest
+#define FLAG_HIDE_SC_SCLAIR  0x21 // Hide Scyther on Scyther' Lair
 #define FLAG_UNUSED_0x022    0x22 // Unused Flag
 #define FLAG_HIDE_FB_HOUSE   0x23 // Hide Fabas on Bug Cathcher's Retreat
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
+#define FLAG_RCVD_ITEM_FB    0x24 // Item recived from Fabas
+#define FLAG_UNUSED_0x25     0x25 // Unused Flag
+#define FLAG_UNUSED_0x26     0x26 // Unused Flag
+#define FLAG_UNUSED_0x27     0x27 // Unused Flag
+#define FLAG_UNUSED_0x28     0x28 // Unused Flag
+#define FLAG_UNUSED_0x29     0x29 // Unused Flag
+#define FLAG_UNUSED_0x2A     0x2A // Unused Flag
+#define FLAG_UNUSED_0x2B     0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
@@ -255,7 +256,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_RECEIVED_ITEM_FROM_FABAS        0xE9
+#define FLAG_UNUSED_0xE9                     0xE9
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -460,7 +461,7 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_SHOW_MR_SM                      0x1AA // Used to show the Move Relearner in PCs and Stone Vendors in Marts
+#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
 #define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
@@ -656,13 +657,14 @@
 #define FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY                (FLAG_HIDDEN_ITEMS_START + 0x6E)
 #define FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL                 (FLAG_HIDDEN_ITEMS_START + 0x6F)
 
-#define FLAG_RECEIVED_ITEM_FROM_MAMA       0x264
-#define FLAG_RECEIVED_ITEM_FROM_GUSTAVS    0x265
-#define FLAG_RECEIVED_ITEM_FROM_MOTT       0x266
-#define FLAG_RECEIVED_ITEM_FROM_DUDU       0x267
-#define FLAG_RECEIVED_ITEM_FROM_BIZZU      0x268
-#define FLAG_RECEIVED_ITEM_FROM_RUBIN      0x269
-#define FLAG_RECEIVED_ITEM_FROM_ALEXANDRE  0x26A
+// Goblin Emerald Hidden Items
+#define FLAG_HIDDEN_ITEM_FABAS_HOUSE_BERRY_JUICE             (FLAG_HIDDEN_ITEMS_START + 0x70)
+#define FLAG_UNUSED_0x265  0x265 // Unused Flag
+#define FLAG_UNUSED_0x266  0x266 // Unused Flag
+#define FLAG_UNUSED_0x267  0x267 // Unused Flag
+#define FLAG_UNUSED_0x268  0x268 // Unused Flag
+#define FLAG_UNUSED_0x269  0x269 // Unused Flag
+#define FLAG_UNUSED_0X26A  0x26A // Unused Flag
 #define FLAG_UNUSED_0x26B  0x26B // Unused Flag
 #define FLAG_UNUSED_0x26C  0x26C // Unused Flag
 #define FLAG_UNUSED_0x26D  0x26D // Unused Flag
@@ -1222,6 +1224,7 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
+// Goblin Emerald Item Ball Flags
 #define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
 #define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
 #define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
@@ -1507,8 +1510,9 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
-#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
+// Goblin Emerald System Flags
+#define FLAG_SYS_NUZLOCKE_MODE                      (SYSTEM_FLAGS + 0x85) // Nuzlock enable
+#define FLAG_SHOW_MR_SM                             (SYSTEM_FLAGS + 0x86) // Show Move Relearner and Stone Market post 4th badge.
 #define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
 #define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
 #define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
@@ -1534,7 +1538,7 @@
 #define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
 #define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
 #define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
-#define FLAG_SYS_NUZLOCKE_MODE                      (SYSTEM_FLAGS + 0xA0) // Nuzlocke mode enabled
+#define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
 #define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag
 #define FLAG_UNUSED_0x902                           (SYSTEM_FLAGS + 0xA2) // Unused Flag
 #define FLAG_UNUSED_0x903                           (SYSTEM_FLAGS + 0xA3) // Unused Flag
