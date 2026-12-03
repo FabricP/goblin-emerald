@@ -110,23 +110,6 @@ MamaIsland_GoblinStore_1F_Text_GustavsPostBattle:
 	.string "Gustavs post battle$"
 
 
-@ ---------- BATALHA CONTRA MOTT ----------
-
-MamaIsland_GoblinStore_1F_EventScript_Mott::
-	trainerbattle_single TRAINER_GOBLIN_STORE_MOTT, MamaIsland_GoblinStore_1F_Text_MottIntro, MamaIsland_GoblinStore_1F_Text_MottDefeat
-	msgbox MamaIsland_GoblinStore_1F_Text_MottPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MamaIsland_GoblinStore_1F_Text_MottIntro:
-	.string "Mott intro$"
-
-MamaIsland_GoblinStore_1F_Text_MottDefeat:
-	.string "Mott lost$"
-
-MamaIsland_GoblinStore_1F_Text_MottPostBattle:
-	.string "Mott post battle$"
-
-
 @ ---------- BATALHA CONTRA DUDU ----------
 
 MamaIsland_GoblinStore_1F_EventScript_Dudu::

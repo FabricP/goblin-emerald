@@ -24,8 +24,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
-      "flag": "0"
+      "script": "ScythersLair_1F_EventScript_Scyther",
+      "flag": "FLAG_HIDE_SC_SCLAIR"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
@@ -38,7 +38,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ScythersLair_1F_EventScript_Fabas",
-      "flag": "FLAG_SHOW_FABAS"
+      "flag": "NULL"
     }
   ],
   "warp_events": [
