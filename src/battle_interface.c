@@ -1079,8 +1079,10 @@ void UpdateHpTextInHealthbox(u32 healthboxSpriteId, u32 maxOrCurrent, s16 currHp
         }
         else // Opponent
         {
-            UpdateOpponentHpTextSingles(healthboxSpriteId, currHp, HP_CURRENT);
-            UpdateOpponentHpTextSingles(healthboxSpriteId, maxHp, HP_MAX);
+            if (maxOrCurrent != HP_MAX)
+                UpdateOpponentHpTextSingles(healthboxSpriteId, currHp, HP_CURRENT);
+            if (maxOrCurrent != HP_CURRENT)
+                UpdateOpponentHpTextSingles(healthboxSpriteId, maxHp, HP_MAX);
         }
         break;
     }
