@@ -2402,8 +2402,8 @@ gBattleAnimMove_Defog::
 	end
 
 gBattleAnimMove_TrickRoom::
-	call InitRoomAnimation
 gBattleAnimGeneral_TrickRoom::
+	call InitRoomAnimation
 	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET
 	fadetobg BG_TRICK_ROOM
 	waitbgfadein

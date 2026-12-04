@@ -4451,6 +4451,8 @@ BattleScript_EffectCamouflage::
 BattleScript_FaintBattler::
 	tryillusionoff BS_FAINTED
 	tryactivategulpmissile
+	jumpifability BS_FAINTED, ABILITY_SPIRIT_ATTACHMENT, BattleScript_GhostGameFaint
+BattleScript_FaintBattlerAnimation:
 	playfaintcry BS_FAINTED
 	pause B_WAIT_TIME_LONG
 	dofaintanimation BS_FAINTED
@@ -4461,10 +4463,22 @@ BattleScript_FaintBattler::
 	tryrevertweatherform
 	flushtextbox
 	waitanimation
+BattleScript_FaintBattlerAfterAbility:
 	tryactivatereceiver BS_FAINTED
 	tryactivatesoulheart
 	trytrainerslidemsgfirstoff BS_FAINTED
 	return
+
+BattleScript_GhostGameFaint:
+	copybyte gBattlerAbility, gBattlerFainted
+	call BattleScript_AbilityPopUp
+	playanimation BS_FAINTED, B_ANIM_TRICK_ROOM, NULL
+	waitanimation
+	orword gFieldStatuses, STATUS_FIELD_TRICK_ROOM
+	sethword gFieldTimers + 8, 3
+	printstring STRINGID_GHOSTGAMETRICKROOM
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_FaintBattlerAnimation
 
 BattleScript_WildMonDroppedItem::
 	pause B_WAIT_TIME_SHORT
@@ -7451,6 +7465,10 @@ BattleScript_SwitchInAbilityMsgRet::
 	printfromtable gSwitchInAbilityStringIds
 	waitmessage B_WAIT_TIME_LONG
 	return
+
+BattleScript_GhostGameSwitchIn::
+	call BattleScript_AbilityPopUp
+	end3
 
 BattleScript_ActivateAsOne::
 	call BattleScript_AbilityPopUp
