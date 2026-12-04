@@ -4408,6 +4408,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, u32 battler, enum Ability ab
                 effect++;
             }
             break;
+        case ABILITY_SPIRIT_ATTACHMENT:
+            if (!gSpecialStatuses[battler].switchInAbilityDone)
+            {
+                gSpecialStatuses[battler].switchInAbilityDone = TRUE;
+                gBattlerAbility = battler;
+                BattleScriptPushCursorAndCallback(BattleScript_GhostGameSwitchIn);
+                effect++;
+            }
+            break;
         case ABILITY_ENERVATE:
             if (!gSpecialStatuses[battler].switchInAbilityDone && !IsOpposingSideEmpty(battler))
             {

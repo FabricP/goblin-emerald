@@ -2433,4 +2433,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Clear weather/terrain/stats"),
         .aiRating = 8,
     },
+
+    [ABILITY_SPIRIT_ATTACHMENT] =
+    {
+        .name = _("Ghost House"),
+        .description = COMPOUND_STRING("Sets Trick Room for 3 turns when it faints."),
+        .aiRating = 6,
+    },
 };
