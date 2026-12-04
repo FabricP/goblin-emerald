@@ -858,14 +858,14 @@
 #define TRAINER_LEAF                        852
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
-#define TRAINER_GOBLIN_STORE_FABAS          855
-#define TRAINER_GOBLIN_STORE_MAMA           856
-#define TRAINER_GOBLIN_STORE_GUSTAVS        857
-#define TRAINER_GOBLIN_STORE_MOTT           858
-#define TRAINER_GOBLIN_STORE_DUDU           859
-#define TRAINER_GOBLIN_STORE_BIZZU          860
-#define TRAINER_GOBLIN_STORE_RUBIN          861
-#define TRAINER_GOBLIN_STORE_ALEXANDRE      862
+#define TRAINER_SCYTHERS_LAIR_FABAS         855
+#define TRAINER_UNUSED1                     856
+#define TRAINER_UNUSED2                     857
+#define TRAINER_UNUSED3                     858
+#define TRAINER_UNUSED4                     859
+#define TRAINER_UNUSED5                     860
+#define TRAINER_UNUSED6                     861
+#define TRAINER_UNUSED7                     862
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space

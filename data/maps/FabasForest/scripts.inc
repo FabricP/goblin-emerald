@@ -4,6 +4,7 @@ FabasForest_MapScripts::
 @ ---------- FABAS QUEST ----------
 
 FabasForest_EventScript_BugRock::
+	playfanfare MUS_OBTAIN_ITEM
 	msgbox FabasForest_Text_BugRock, MSGBOX_SIGN
 	setflag FLAG_FB_QUEST_BUG
 	setflag FLAG_HIDE_BUG_FBFRST

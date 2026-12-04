@@ -28,8 +28,9 @@
       "flag": "FLAG_HIDE_SC_SCLAIR"
     },
     {
+      "local_id": "LOCALID_SCYTHERSLAIR_FABAS",
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
-      "x": 3,
+      "x": 4,
       "y": 7,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
@@ -37,8 +38,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ScythersLair_1F_EventScript_Fabas",
-      "flag": "NULL"
+      "script": "NULL",
+      "flag": "FLAG_HIDE_FB_SCLAIR"
     }
   ],
   "warp_events": [

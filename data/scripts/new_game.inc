@@ -275,5 +275,6 @@ EventScript_ResetAllMapFlags::
 	setflag FLAG_SHOW_MR_SM
 	setflag FLAG_HIDE_BUG_FBFRST
 	setflag FLAG_HIDE_SC_SCLAIR
+	setflag FLAG_HIDE_FB_SCLAIR
 	call EventScript_ResetAllBerries
 	end

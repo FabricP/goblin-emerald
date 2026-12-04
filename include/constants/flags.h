@@ -44,18 +44,18 @@
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 // Goblin Emerald Event Flags
-#define FLAG_FB_QUEST_START  0x20 // Start of Fabas Quest
-#define FLAG_FB_QUEST_BUG    0x21 // Fabas Quest: Found Bugs
-#define FLAG_HIDE_BUG_FBFRST 0x22 // Hide Bug Rock on Fabas Forest
-#define FLAG_HIDE_SC_SCLAIR  0x23 // Hide Scyther on Scyther' Lair
-#define FLAG_HIDE_FB_HOUSE   0x24 // Hide Fabas on Bug Cathcher's Retreat
-#define FLAG_RCVD_ITEM_FB    0x25 // Item recived from Fabas
+#define FLAG_FB_QUEST_START  0x20 // Fabas Quest: Start (Unset)
+#define FLAG_FB_QUEST_BUG    0x21 // Fabas Quest: Found Bugs (Unset)
+#define FLAG_HIDE_BUG_FBFRST 0x22 // Fabas Quest: Hide / Show Bug Rock  on Fabas Forest (Set)
+#define FLAG_HIDE_SC_SCLAIR  0x23 // Fabas Quest: Hide / Show Scyther on Scyther's Lair (Set)
+#define FLAG_HIDE_FB_HOUSE   0x24 // Fabas Quest: Hide / Show Fabas on Bug Catchers' Retreat (Unset)
+#define FLAG_HIDE_FB_SCLAIR  0x25 // Fabas Quest: Hide / Show Fabas on Scyther's Lair (Unset)
 #define FLAG_UNUSED_0x26     0x26 // Unused Flag
 #define FLAG_UNUSED_0x27     0x27 // Unused Flag
 #define FLAG_UNUSED_0x28     0x28 // Unused Flag
 #define FLAG_UNUSED_0x29     0x29 // Unused Flag
 #define FLAG_UNUSED_0x2A     0x2A // Unused Flag
-#define FLAG_UNUSED_0x2B     0x2B // Unused Flag
+#define FLAG_RCVD_ITEM_FB    0x2B // Item recived from Fabas
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
