@@ -5,13 +5,14 @@ FabasForest_MapScripts::
 
 FabasForest_EventScript_BugRock::
 	msgbox FabasForest_Text_BugRock, MSGBOX_SIGN
-	clearflag FLAG_HIDE_SC_SCLAIR
-	removeobject LOCALID_FABASFOREST_BUGROCK
+	setflag FLAG_FB_QUEST_BUG
 	setflag FLAG_HIDE_BUG_FBFRST
+	removeobject LOCALID_FABASFOREST_BUGROCK
 	end
 
 FabasForest_Text_BugRock:
-	.string "You found a rock full of small bugs!$"
+	.string "You found a rock full of SMALL BUGS!\n"
+	.string "You pick up a few.$"
 
 
 @ ---------- OUTROS EVENTOS ----------

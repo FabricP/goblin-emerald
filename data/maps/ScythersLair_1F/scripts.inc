@@ -5,13 +5,16 @@ ScythersLair_1F_MapScripts::
 @ ---------- INTERAÇÃO COM O SCYTHER ----------
 
 ScythersLair_1F_EventScript_Scyther::
-	setflag FLAG_HIDE_FB_HOUSE
 	msgbox ScythersLair_1F_Text_Debug, MSGBOX_NPC
 	end
 
 
 ScythersLair_1F_Text_Debug:
-	.string "Flag FABAS_HOUSE set$"
+	.string "Test mensage$"
+
+
+
+
 
 
 @ ---------- BATALHA CONTRA FABAS ----------

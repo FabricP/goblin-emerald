@@ -45,11 +45,11 @@
 
 // Goblin Emerald Event Flags
 #define FLAG_FB_QUEST_START  0x20 // Start of Fabas Quest
-#define FLAG_HIDE_BUG_FBFRST 0x21 // Hide Bug Rock on Fabas Forest
-#define FLAG_HIDE_SC_SCLAIR  0x22 // Hide Scyther on Scyther' Lair
-#define FLAG_HIDE_FB_HOUSE   0x23 // Hide Fabas on Bug Cathcher's Retreat
-#define FLAG_RCVD_ITEM_FB    0x24 // Item recived from Fabas
-#define FLAG_UNUSED_0x25     0x25 // Unused Flag
+#define FLAG_FB_QUEST_BUG    0x21 // Fabas Quest: Found Bugs
+#define FLAG_HIDE_BUG_FBFRST 0x22 // Hide Bug Rock on Fabas Forest
+#define FLAG_HIDE_SC_SCLAIR  0x23 // Hide Scyther on Scyther' Lair
+#define FLAG_HIDE_FB_HOUSE   0x24 // Hide Fabas on Bug Cathcher's Retreat
+#define FLAG_RCVD_ITEM_FB    0x25 // Item recived from Fabas
 #define FLAG_UNUSED_0x26     0x26 // Unused Flag
 #define FLAG_UNUSED_0x27     0x27 // Unused Flag
 #define FLAG_UNUSED_0x28     0x28 // Unused Flag
