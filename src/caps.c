@@ -9,15 +9,15 @@ u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
     {
-        {FLAG_BADGE01_GET, 14},  // 1ª Badge (Roxanne) - Cap Level 14
-        {FLAG_BADGE02_GET, 18},  // 2ª Badge (Brawly)  - Cap Level 18
-        {FLAG_BADGE03_GET, 22},  // 3ª Badge (Wattson) - Cap Level 22
-        {FLAG_BADGE04_GET, 27},  // 4ª Badge (Flannery) - Cap Level 27
-        {FLAG_BADGE05_GET, 33},  // 5ª Badge (Norman)  - Cap Level 33
-        {FLAG_BADGE06_GET, 38},  // 6ª Badge (Winona)  - Cap Level 38
-        {FLAG_BADGE07_GET, 43},  // 7ª Badge (Tate & Liza) - Cap Level 43
-        {FLAG_BADGE08_GET, 48},  // 8ª Badge (Wallace) - Cap Level 48
-        {FLAG_IS_CHAMPION, 61},  // Após ser Campeão - Cap Level 61
+        {FLAG_BADGE01_GET, 14},  // Até 1ª Badge (Roxanne) - Cap Level 14
+        {FLAG_BADGE02_GET, 18},  // Até 2ª Badge (Brawly)  - Cap Level 18
+        {FLAG_BADGE03_GET, 22},  // Até 3ª Badge (Wattson) - Cap Level 22
+        {FLAG_BADGE04_GET, 28},  // Até 4ª Badge (Flannery) - Cap Level 28
+        {FLAG_BADGE05_GET, 34},  // Até 5ª Badge (Norman)  - Cap Level 34
+        {FLAG_BADGE06_GET, 38},  // Até 6ª Badge (Winona)  - Cap Level 38
+        {FLAG_BADGE07_GET, 44},  // Até 7ª Badge (Tate & Liza) - Cap Level 44
+        {FLAG_BADGE08_GET, 48},  // Até 8ª Badge (Wallace) - Cap Level 48
+        {FLAG_IS_CHAMPION, 61},  // Até ser Campeão - Cap Level 61
     };
 
     u32 i;

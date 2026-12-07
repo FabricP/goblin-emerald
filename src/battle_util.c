@@ -7880,7 +7880,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (moveType == TYPE_ELECTRIC)
         {
             if (GetConfig(CONFIG_TRANSISTOR_BOOST) >= GEN_9)
-                modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+                modifier = uq4_12_multiply(modifier, UQ_4_12(1.5)); // Originalmente 1.3, deixei igual pois é mais facil kkkkkk
             else
                 modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         }

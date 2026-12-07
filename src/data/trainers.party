@@ -16874,115 +16874,16 @@ Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_GOBLIN_STORE_FABAS ===
+=== TRAINER_SCYTHERS_LAIR_FABAS ===
 Name: FABAS
 Class: Bug Catcher
 Pic: Bug Maniac
 Gender: Male
 Music: Male
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Scyther (M)
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-
-Golisopod (M)
-Level: 20
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GOBLIN_STORE_MAMA ===
-Name: MAMA
-Class: Expert
-Pic: Steven
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Check Bad Move
-
-Furia (Rattata) (M)
-Level: 100
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GOBLIN_STORE_GUSTAVS ===
-Name: GUSTAVS
-Class: Collector
-Pic: Hiker
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Check Bad Move
-
-Vesgo (Pidgey) (M)
-Level: 100
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GOBLIN_STORE_MOTT ===
-Name: MOTTA
-Class: Cooltrainer
-Pic: Collector
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Arcanine
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 31 SpD / 0 Spe
-
-=== TRAINER_GOBLIN_STORE_DUDU ===
-Name: DUDU
-Class: Youngster
-Pic: Camper
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Check Bad Move
-
-Pelipper
-Ability: Drizzle
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Grassy Terrain
-- Rain Dance
-
-=== TRAINER_GOBLIN_STORE_BIZZU ===
-Name: BIZZU
-Class: Pokemaniac
-Pic: Pokemaniac
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Check Bad Move
-
-Magcargo
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GOBLIN_STORE_RUBIN ===
-Name: RUBIN
-Class: Youngster
-Pic: Rich Boy
-Gender: Male
-Music: Male
-Double Battle: Yes
-AI: Check Bad Move
-
-Regieleki (M)
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 31 SpD / 0 Spe
-- Agility
-
-=== TRAINER_GOBLIN_STORE_ALEXANDRE ===
-Name: ALEXANDRE
-Class: Ninja Boy
-Pic: Dragon Tamer
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Check Bad Move
-
-Vigoroth @ ITEM_LEFTOVERS
-Level: 10
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Shiny: Yes

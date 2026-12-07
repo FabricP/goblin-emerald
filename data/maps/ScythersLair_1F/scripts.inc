@@ -1,38 +1,43 @@
 ScythersLair_1F_MapScripts::
 	.byte 0
 
-@ ---------- BATALHA CONTRA FABAS ----------
 
-ScythersLair_1F_EventScript_Fabas::
-	trainerbattle_single TRAINER_GOBLIN_STORE_FABAS, ScythersLair_1F_Text_FabasIntro, ScythersLair_1F_Text_FabasDefeat, ScythersLair_1F_EventScript_FabasPostBattle
-	goto_if_set FLAG_RECEIVED_ITEM_FROM_FABAS, ScythersLair_1F_EventScript_FabasAlreadyRewarded
+@ ---------- INTERAÇÃO COM O SCYTHER ----------
+
+ScythersLair_1F_EventScript_Scyther::
+	clearflag FLAG_HIDE_FB_SCLAIR
+	addobject LOCALID_SCYTHERSLAIR_FABAS
+	applymovement LOCALID_SCYTHERSLAIR_FABAS, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 60
+	applymovement LOCALID_SCYTHERSLAIR_FABAS, ScythersLair_1F_Movement_Fabas
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox ScythersLair_1F_Text_FabasThanks, MSGBOX_NPC
+	trainerbattle_single TRAINER_SCYTHERS_LAIR_FABAS, ScythersLair_1F_Text_FabasIntro, ScythersLair_1F_Text_FabasDefeat, ScythersLair_1F_EventScript_FabasPostBattle
 	end
+
+ScythersLair_1F_Movement_Fabas::
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_up
+	step_end
+
+ScythersLair_1F_Text_FabasThanks:
+	.string "Ohh, there you are!$"
 
 ScythersLair_1F_Text_FabasIntro:
-	.string "Where is my Guarana with Ginseng?\p"
-	.string "Hey you!\n"
-	.string "Do you dare challenge me?\p"
-	.string "Don't scream!!$"
+	.string "INTRO TEXT$"
 
 ScythersLair_1F_Text_FabasDefeat:
-	.string "Ops...$"
+	.string "DEFEAT TEXT$"
 
 ScythersLair_1F_EventScript_FabasPostBattle::
-	msgbox ScythersLair_1F_Text_FabasDefeated, MSGBOX_DEFAULT
-	giveitem ITEM_HEART_SCALE, 12
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_ITEM_FROM_FABAS
-	release
+	msgbox ScythersLair_1F_Text_Debug, MSGBOX_NPC
 	end
 
-ScythersLair_1F_Text_FabasDefeated:
-	.string "Oh man, I thought I was going to win.\p"
-	.string "Well, take this, you deserverd!$"
-
-ScythersLair_1F_EventScript_FabasAlreadyRewarded::
-	msgbox ScythersLair_1F_Text_FabasAlreadyRewarded, MSGBOX_AUTOCLOSE
-	end
-
-ScythersLair_1F_Text_FabasAlreadyRewarded:
-	.string "You only beat me because I was nerfed\n"
-	.string "by the nature.$"
+ScythersLair_1F_Text_Debug:
+	.string "DEBUG TEXT$"
