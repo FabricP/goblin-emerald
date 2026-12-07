@@ -14,7 +14,7 @@
     {
       "id": "LAYOUT_SLATEPORT_CITY",
       "name": "SlateportCity_Layout",
-      "width": 40,
+      "width": 50,
       "height": 60,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Slateport",
@@ -4500,6 +4500,16 @@
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/FabasForest_House/border.bin",
       "blockdata_filepath": "data/layouts/FabasForest_House/map.bin"
+    },
+    {
+      "id": "LAYOUT_GUSTAVS_LAB",
+      "name": "GustavsLab_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/GustavsLab/border.bin",
+      "blockdata_filepath": "data/layouts/GustavsLab/map.bin"
     }
   ]
 }

@@ -1183,3 +1183,5 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/ScythersLair_1F/scripts.inc"
 
 	.include "data/maps/FabasForest_House/scripts.inc"
+
+	.include "data/maps/GustavsLab/scripts.inc"

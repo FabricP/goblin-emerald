@@ -1258,6 +1258,10 @@
     {
       "id": "MAPSEC_SCYTHERS_LAIR",
       "name": "SCYTHER'S LAIR"
+    },
+    {
+      "id": "MAPSEC_GUSTAVS_LAB",
+      "name": "GUSTAVS LAB"
     }
   ]
 }
