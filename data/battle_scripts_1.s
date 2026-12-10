@@ -8391,6 +8391,13 @@ BattleScript_RemoveTerrain::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_ExorciseGhostRemoveTrickRoom::
+	bicword gFieldStatuses, STATUS_FIELD_TRICK_ROOM
+	sethword gFieldTimers + 8, 0
+	printstring STRINGID_TRICKROOMENDS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_Pickpocket::
 	call BattleScript_AbilityPopUp
 	jumpifability BS_ATTACKER, ABILITY_STICKY_HOLD, BattleScript_PickpocketPrevented

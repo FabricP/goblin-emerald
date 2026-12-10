@@ -7111,6 +7111,15 @@ static void Cmd_moveend(void)
                     effect = TRUE;
                 }
                 break;
+            case EFFECT_EXORCISE_GHOST:
+                if ((gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+                 && gLastPrintedMoves[gBattlerAttacker] == gCurrentMove
+                 && IsBattlerTurnDamaged(gBattlerTarget))
+                {
+                    BattleScriptCall(BattleScript_ExorciseGhostRemoveTrickRoom);
+                    effect = TRUE;
+                }
+                break;
             case EFFECT_NATURAL_GIFT:
                 if (!(gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE) && GetItemPocket(gBattleMons[gBattlerAttacker].item) == POCKET_BERRIES)
                 {

@@ -21333,6 +21333,24 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_RockSlide,
     },
 
+    [MOVE_EXORCISE_GHOST] =
+    {
+        .name = COMPOUND_STRING("Exorcise Ghost"),
+        .description = COMPOUND_STRING(
+            "An exorcising strike that\n"
+            "ends Trick Room."),
+        .effect = EFFECT_EXORCISE_GHOST,
+        .power = 75,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .battleAnimScript = gBattleAnimMove_Extrasensory,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

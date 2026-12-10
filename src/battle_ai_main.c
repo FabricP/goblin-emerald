@@ -5349,6 +5349,11 @@ static s32 AI_CalcMoveEffectScore(u32 battlerAtk, u32 battlerDef, u32 move, stru
                 ADJUST_SCORE(DECENT_EFFECT);
         }
         break;
+    case EFFECT_EXORCISE_GHOST:
+        if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM
+         && ShouldClearFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
+            ADJUST_SCORE(GOOD_EFFECT);
+        break;
     case EFFECT_PLEDGE:
         if (hasPartner && HasMoveWithEffect(BATTLE_PARTNER(battlerAtk), EFFECT_PLEDGE))
             ADJUST_SCORE(GOOD_EFFECT); // Partner might use pledge move
