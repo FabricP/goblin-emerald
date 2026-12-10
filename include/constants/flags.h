@@ -50,7 +50,7 @@
 #define FLAG_HIDE_SC_SCLAIR  0x23 // Fabas Quest: Hide / Show Scyther on Scyther's Lair (Set)
 #define FLAG_HIDE_FB_HOUSE   0x24 // Fabas Quest: Hide / Show Fabas on Bug Catchers' Retreat (Unset)
 #define FLAG_HIDE_FB_SCLAIR  0x25 // Fabas Quest: Hide / Show Fabas on Scyther's Lair (Unset)
-#define FLAG_UNUSED_0x26     0x26 // Unused Flag
+#define FLAG_GUSTAVS_LAB_ENCOUNTERS_UNLOCKED 0x26 // Set when the Gustavs Lab miniquest is completed
 #define FLAG_UNUSED_0x27     0x27 // Unused Flag
 #define FLAG_UNUSED_0x28     0x28 // Unused Flag
 #define FLAG_UNUSED_0x29     0x29 // Unused Flag

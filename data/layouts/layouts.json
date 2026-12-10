@@ -4504,10 +4504,10 @@
     {
       "id": "LAYOUT_GUSTAVS_LAB",
       "name": "GustavsLab_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "width": 14,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
       "border_filepath": "data/layouts/GustavsLab/border.bin",
       "blockdata_filepath": "data/layouts/GustavsLab/map.bin"
     }
