@@ -8391,7 +8391,7 @@ BattleScript_RemoveTerrain::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
-BattleScript_ExorciseGhostRemoveTrickRoom::
+BattleScript_ExorciseRemoveTrickRoom::
 	bicword gFieldStatuses, STATUS_FIELD_TRICK_ROOM
 	sethword gFieldTimers + 8, 0
 	printstring STRINGID_TRICKROOMENDS

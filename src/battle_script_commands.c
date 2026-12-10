@@ -7111,12 +7111,12 @@ static void Cmd_moveend(void)
                     effect = TRUE;
                 }
                 break;
-            case EFFECT_EXORCISE_GHOST:
+            case EFFECT_EXORCISE:
                 if ((gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
                  && gLastPrintedMoves[gBattlerAttacker] == gCurrentMove
                  && IsBattlerTurnDamaged(gBattlerTarget))
                 {
-                    BattleScriptCall(BattleScript_ExorciseGhostRemoveTrickRoom);
+                    BattleScriptCall(BattleScript_ExorciseRemoveTrickRoom);
                     effect = TRUE;
                 }
                 break;

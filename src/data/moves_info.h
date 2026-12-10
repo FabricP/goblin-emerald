@@ -21333,13 +21333,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_RockSlide,
     },
 
-    [MOVE_EXORCISE_GHOST] =
+    [MOVE_EXORCISE] =
     {
-        .name = COMPOUND_STRING("Exorcise Ghost"),
+        .name = COMPOUND_STRING("Exorcise"),
         .description = COMPOUND_STRING(
             "An exorcising strike that\n"
             "ends Trick Room."),
-        .effect = EFFECT_EXORCISE_GHOST,
+        .effect = EFFECT_EXORCISE,
         .power = 75,
         .type = TYPE_GHOST,
         .accuracy = 100,

@@ -286,7 +286,7 @@ extern const u8 BattleScript_MummyActivates[];
 extern const u8 BattleScript_WeakArmorActivates[];
 extern const u8 BattleScript_FellStingerRaisesStat[];
 extern const u8 BattleScript_RemoveTerrain[];
-extern const u8 BattleScript_ExorciseGhostRemoveTrickRoom[];
+extern const u8 BattleScript_ExorciseRemoveTrickRoom[];
 extern const u8 BattleScript_SnowWarningActivatesHail[];
 extern const u8 BattleScript_SnowWarningActivatesSnow[];
 extern const u8 BattleScript_PickupActivates[];
