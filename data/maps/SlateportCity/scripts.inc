@@ -1352,3 +1352,12 @@ SlateportCity_Text_TakingBattleTentChallenge:
 	.string "After all, a tough TRAINER is\n"
 	.string "the perfect fit for the BATTLE TENT!\p"
 	.string "Give it your best effort!$"
+
+
+SlateportCity_EventScript_GustavsLabSign::
+	msgbox SlateportCity_Text_GustavsLabSign, MSGBOX_SIGN
+	end
+
+SlateportCity_Text_GustavsLabSign:
+	.string "GUSTAVS LAB\n"
+	.string "“The future of Pokémon's research!”$"
