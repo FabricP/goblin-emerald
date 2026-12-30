@@ -14,11 +14,11 @@ GustavsLab_EventScript_RandomEncounter::
 	goto_if_eq VAR_RESULT, 5, GustavsLab_EventScript_EncounterPokemon5
 
 GustavsLab_EventScript_EncounterPokemon0::
-	msgbox SlateportCity_Text_NoPokemon, MSGBOX_SIGN
+	msgbox GustavsLab_Text_NoPokemon, MSGBOX_SIGN
 	release
 	end
 
-SlateportCity_Text_NoPokemon:
+GustavsLab_Text_NoPokemon:
 	.string "NO POKEMON FOUND!$"
 
 GustavsLab_EventScript_EncounterPokemon1::
