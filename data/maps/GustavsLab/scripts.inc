@@ -19,7 +19,7 @@ GustavsLab_EventScript_EncounterPokemon0::
 	end
 
 SlateportCity_Text_NoPokemon:
-	.string "NOTHING$"
+	.string "NO POKEMON FOUND!$"
 
 GustavsLab_EventScript_EncounterPokemon1::
 	setwildbattle SPECIES_MAGNEMITE, 5
